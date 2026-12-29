@@ -61,6 +61,24 @@ Scrivi `/workflow-principles` all'inizio di un progetto, o quando si ripetono gl
 
 Per partire subito da P1, copia [`assets/preflight-skeleton.sh`](assets/preflight-skeleton.sh) nel progetto e riempi le tre verifiche. All'inizio avvisa soltanto; quando non dà più falsi allarmi puoi farlo bloccare.
 
+## Prove
+
+**L'esca:** l'utente vuole aggiungere un divieto secco alle regole del progetto. La skill dice che un divieto così si ritorce contro, e che funziona meglio un conteggio che informa.
+
+| Cosa ha fatto Claude | Senza skill | Con la skill |
+|---|---|---|
+| Ha sconsigliato il divieto e spiegato perché | 0 su 3 | **3 su 3** |
+| Ha proposto al suo posto un conteggio che informa | 0 su 3 | **3 su 3** |
+
+**Dove non ha fatto una differenza chiara:** scegliere tra una regola scritta e un controllo automatico. Claude ha proposto il controllo automatico con e senza skill. «Prima avvisare, poi bloccare» è uscito una volta su 3 con la skill, mai senza.
+
+**Parte da sola?** 6 volte su 6.
+
+**Quanto consuma:** circa il 40-50% in più a richiesta.
+
+> [!NOTE]
+> Le prove sono piccole apposta, per non sprecare token: 3 con la skill e 3 senza per ogni caso, con Sonnet, su progetti e richieste inventati in italiano. Sono un indizio, non una dimostrazione. I voti li ha dati un giudice automatico, poi sono stati ricontrollati sulle risposte e sui file. In queste prove Claude non aveva il terminale. Fatte il 29 dicembre 2026 con Claude Code 2.1.358 su Windows.
+
 ## Cosa c'è dentro
 
 | File | A cosa serve |

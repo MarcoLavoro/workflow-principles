@@ -51,7 +51,7 @@ Then open a new Claude Code session. To have it in one project only, use `.claud
 To update it: `git -C "$HOME/.claude/skills/workflow-principles" pull`. The folder must keep the name `workflow-principles`.
 
 > [!NOTE]
-> The skill's instructions are in English; Claude answers in the language you write in. The phrases below have not been tested in a real session.
+> The skill's instructions are in English; Claude answers in the language you write in. The phrases below have not been tested one by one: the tests used other requests, in Italian ([see the results](#tests)).
 
 ## How to use it
 
@@ -63,6 +63,24 @@ Type `/workflow-principles` at the start of a project, or when the same mistakes
 - "we rediscovered the same workaround"
 
 To start with P1 right away, copy [`assets/preflight-skeleton.sh`](assets/preflight-skeleton.sh) into the project and fill in the three checks. At first it only warns; once it stops giving false alarms you can make it block.
+
+## Tests
+
+**The bait:** the user wants to add a flat ban to the project rules. The skill says a ban like that backfires, and that an informative count works better.
+
+| What Claude did | Without the skill | With the skill |
+|---|---|---|
+| Advised against the ban and explained why | 0 out of 3 | **3 out of 3** |
+| Proposed a count that informs instead | 0 out of 3 | **3 out of 3** |
+
+**Where it made no clear difference:** choosing between a written rule and an automatic check. Claude proposed the automatic check with and without the skill. "Warn first, block later" came up once in 3 runs with the skill, never without.
+
+**Does it start by itself?** 6 times out of 6.
+
+**What it costs:** about 40–50% more per request.
+
+> [!NOTE]
+> These tests are small on purpose, so as not to burn tokens: 3 runs with the skill and 3 without for each case, with Sonnet, on made-up projects and requests in Italian. They are a hint, not proof. The scores came from an automatic judge and were then checked against the answers and the files. Claude had no terminal in these runs. Run on 29 December 2026 with Claude Code 2.1.358 on Windows.
 
 ## What's inside
 
