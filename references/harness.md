@@ -1,57 +1,56 @@
-# Note sull'harness: Claude Code
+# Notes on the harness: Claude Code
 
-Tutto ciò che in questa skill dipende dallo strumento, in un posto solo. I principi valgono con
-qualunque agente; i numeri e i meccanismi qui sotto sono quelli di **Claude Code**, letti nella
-documentazione ufficiale (https://code.claude.com/docs) a dicembre 2026. Cambiano tra le
-versioni: prima di citarli come attuali, ricontrolla la pagina.
+Everything in this skill that depends on the tool, in one place. The principles hold with any
+agent; the numbers and mechanisms below are those of **Claude Code**, read in the official
+documentation (https://code.claude.com/docs) in December 2026. They change between versions:
+before quoting them as current, check the page again.
 
-## Perché la prosa non basta: cosa dice la documentazione
+## Why prose isn't enough: what the documentation says
 
-- La panoramica delle funzioni lo dice così: scrivere «non modificare mai .env» nel `CLAUDE.md`
-  o in una skill è **una richiesta, non una garanzia**; un hook `PreToolUse` che blocca la
-  modifica è l'applicazione della regola. È la premessa di questa skill.
-- Pagina sulla memoria: ogni `CLAUDE.md` andrebbe tenuto **sotto le 200 righe**; un file più
-  lungo occupa più contesto e viene seguito meno.
-- Buone pratiche: per **far rispettare** una regola serve un hook che esegue un comando. Gli
-  hook di tipo `prompt` e `agent` passano da un modello: non sono deterministici.
+- The features overview puts it like this: writing "never edit .env" in `CLAUDE.md` or in a
+  skill is **a request, not a guarantee**; a `PreToolUse` hook that blocks the edit is the
+  enforcement of the rule. It is the premise of this skill.
+- Memory page: each `CLAUDE.md` should be kept **under 200 lines**; a longer file takes up more
+  context and is followed less.
+- Best practices: to **enforce** a rule you need a hook that runs a command. Hooks of type
+  `prompt` and `agent` go through a model: they are not deterministic.
 
-Le due osservazioni citate in `SKILL.md` (84 violazioni, cinque turni di fila) sono dell'autore
-su un solo progetto: confermano la documentazione, non la sostituiscono.
+The two observations quoted in `SKILL.md` (84 violations, five turns in a row) are the author's,
+on a single project: they confirm the documentation, they don't replace it.
 
-## Limiti ufficiali utili per P6, P8 e P12
+## Official limits useful for P6, P8 and P12
 
-| Cosa | Limite | Principio |
+| What | Limit | Principle |
 |---|---|---|
-| `CLAUDE.md` | consigliate meno di 200 righe per file | P6 |
-| `.claude/rules/*.md` con `paths:` | si carica solo quando si lavora sui file che corrispondono | P6 |
-| `MEMORY.md` (indice della memoria) | ne vengono caricate le prime 200 righe o 25 KB | P12 |
-| Elenco delle skill | di norma l'1 % della finestra, e al massimo 1 536 caratteri per voce: oltre, le descrizioni vengono accorciate | P8 |
-| Skill dopo una compattazione | l'ultima invocazione di ognuna viene riattaccata: fino a 5 000 token l'una, 25 000 in tutto | P8 |
-| `AGENTS.md` | letto da solo soltanto se nel progetto manca un `CLAUDE.md` | P6 |
+| `CLAUDE.md` | fewer than 200 lines per file recommended | P6 |
+| `.claude/rules/*.md` with `paths:` | loaded only when working on the matching files | P6 |
+| `MEMORY.md` (the memory index) | the first 200 lines or 25 KB are loaded | P12 |
+| List of skills | normally 1% of the window, and at most 1,536 characters per entry: beyond that, descriptions get shortened | P8 |
+| Skills after a compaction | the last invocation of each is re-attached: up to 5,000 tokens each, 25,000 in all | P8 |
+| `AGENTS.md` | read by itself only if the project has no `CLAUDE.md` | P6 |
 
-Per vedere i numeri veri di una sessione: `/context` (cosa riempie la finestra adesso) e
-`/skill-doctor` (peso e uso di ogni skill). Per un progetto intero: skill `workflow-audit`, se
-installata.
+To see the real numbers of a session: `/context` (what fills the window now) and
+`/skill-doctor` (weight and use of each skill). For a whole project: the `workflow-audit` skill,
+if installed.
 
-## Come far scattare un controllo da solo
+## How to make a check trigger by itself
 
-Dal più semplice al più invasivo:
+From the simplest to the most invasive:
 
-1. **Davanti al comando.** Se il test è un comando (`npm test`, `make test`, `pytest`), il
-   preflight va lì: `pretest` in `package.json`, un target da cui `test` dipende. Vale con
-   qualunque agente e anche per le persone. L'uscita finisce nel risultato del comando, che il
-   modello legge.
-2. **Hook `PreToolUse`** in `.claude/settings.json`, quando il test non è un comando (per
-   esempio un tasto premuto in un editor attraverso un server MCP). Con uscita 2 l'azione è
-   bloccata e il modello legge ciò che lo script scrive su stderr. Con uscita 0 il testo
-   scritto su stdout non arriva al modello: per un avviso che non blocca serve il JSON con
-   `additionalContext`. Un esempio completo è
-   `../../unity-project-mapper/assets/preflight-play.ps1`, se quella skill è installata.
-3. **Mod.** Una mod è un plugin di Claude Code con un file d'ingresso, il modulo degli hook:
-   codice che gira dentro l'harness e può cambiare il system prompt, fermare la sessione,
-   aggiungere comandi. Serve quando la regola riguarda **ogni** risposta (uno stile, una soglia
-   di contesto) e non una singola azione. Documentazione:
-   https://code.claude.com/docs/en/plugins/mods/overview
+1. **In front of the command.** If the test is a command (`npm test`, `make test`, `pytest`),
+   the preflight goes there: `pretest` in `package.json`, a target `test` depends on. It works
+   with any agent and for people too. The output ends up in the command's result, which the
+   model reads.
+2. **`PreToolUse` hook** in `.claude/settings.json`, when the test isn't a command (for example
+   a button pressed in an editor through an MCP server). With exit 2 the action is blocked and
+   the model reads what the script writes to stderr. With exit 0 the text written to stdout
+   doesn't reach the model: a warning that doesn't block needs the JSON with
+   `additionalContext`. A complete example is
+   `../../unity-project-mapper/assets/preflight-play.ps1`, if that skill is installed.
+3. **Mod.** A mod is a Claude Code plugin with an entry file, the hooks module: code that runs
+   inside the harness and can change the system prompt, stop the session, add commands. It's
+   for rules that concern **every** answer (a style, a context threshold) rather than a single
+   action. Documentation: https://code.claude.com/docs/en/plugins/mods/overview
 
-Qualunque strada si scelga, si parte in avviso e si passa al blocco dopo un periodo senza falsi
-positivi: `../assets/preflight-skeleton.sh` ha già i due modi.
+Whichever road you choose, start by warning and move to blocking after a period without false
+positives: `../assets/preflight-skeleton.sh` already has both modes.

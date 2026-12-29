@@ -1,45 +1,45 @@
 #!/usr/bin/env bash
-# Scheletro di preflight (principio P1): tre verifiche prima di un test.
-# Copialo nel progetto e riempi le tre funzioni check_*: qui sono segnaposto che non controllano
-# nulla. Gli esempi commentati sono per un servizio web; adattali al tuo ambiente.
+# Preflight skeleton (principle P1): three checks before a test.
+# Copy it into the project and fill in the three check_* functions: here they are placeholders that
+# check nothing. The commented examples are for a web service; adapt them to your environment.
 #
-# Due modi:
-#   avviso (default)        stampa gli avvisi su stdout ed esce 0: il test parte lo stesso.
-#   blocco PREFLIGHT_BLOCK=1  scrive gli avvisi su stderr ed esce 2: il test non parte.
-# Si comincia in avviso. Si passa al blocco dopo un periodo senza falsi positivi: un blocco che
-# sbaglia insegna a scavalcarlo, e a quel punto non protegge piu'.
+# Two modes:
+#   warn (default)             prints the warnings to stdout and exits 0: the test starts anyway.
+#   block (PREFLIGHT_BLOCK=1)  writes the warnings to stderr and exits 2: the test doesn't start.
+# Start by warning. Move to blocking after a period without false positives: a block that gets it
+# wrong teaches people to bypass it, and from then on it no longer protects anything.
 #
-# Il modo piu' semplice di farlo scattare da solo: metterlo davanti al comando di test
-# (es. "pretest": "bash preflight.sh" in package.json, o un target da cui `test` dipende).
-# Altri agganci: references/harness.md.
+# The simplest way to make it trigger by itself: put it in front of the test command
+# (e.g. "pretest": "bash preflight.sh" in package.json, or a target `test` depends on).
+# Other ways to hook it up: references/harness.md.
 set -u
 
 warnings=()
 warn() { warnings+=("$1"); }
 
-# (a) L'istanza che sta per eseguire e' quella della copia che hai modificato?
+# (a) Is the instance about to run the one of the copy you changed?
 check_instance() {
-  # Esempio: il server in ascolto e' partito da questa cartella?
+  # Example: was the listening server started from this folder?
   #   pid=$(lsof -ti tcp:3000 | head -n 1)
-  #   [ -n "$pid" ] || { warn "nessun server in ascolto sulla porta 3000"; return; }
+  #   [ -n "$pid" ] || { warn "no server listening on port 3000"; return; }
   #   [ "$(lsof -a -p "$pid" -d cwd -Fn | sed -n 's/^n//p')" = "$PWD" ] \
-  #     || warn "il server sulla porta 3000 non e' partito da $PWD"
+  #     || warn "the server on port 3000 was not started from $PWD"
   :
 }
 
-# (b) La compilazione o la build e' finita ed e' aggiornata?
+# (b) Is the compilation or build finished and up to date?
 check_build() {
-  # Esempio: c'e' un sorgente piu' recente dell'artefatto?
-  #   [ -f dist/app.js ] || { warn "dist/app.js non esiste: build mai fatta"; return; }
+  # Example: is there a source newer than the artifact?
+  #   [ -f dist/app.js ] || { warn "dist/app.js doesn't exist: never built"; return; }
   #   [ -z "$(find src -newer dist/app.js -print -quit)" ] \
-  #     || warn "src/ e' piu' recente di dist/app.js: build non aggiornata"
+  #     || warn "src/ is newer than dist/app.js: build out of date"
   :
 }
 
-# (c) L'artefatto aperto (configurazione, profilo, database) e' quello previsto?
+# (c) Is the open artifact (configuration, profile, database) the expected one?
 check_target() {
-  # Esempio: la configurazione attiva punta all'ambiente di test?
-  #   grep -q '^APP_ENV=test$' .env || warn ".env non punta all'ambiente di test"
+  # Example: does the active configuration point to the test environment?
+  #   grep -q '^APP_ENV=test$' .env || warn ".env doesn't point to the test environment"
   :
 }
 

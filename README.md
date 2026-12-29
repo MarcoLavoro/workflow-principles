@@ -51,7 +51,7 @@ Then open a new Claude Code session. To have it in one project only, use `.claud
 To update it: `git -C "$HOME/.claude/skills/workflow-principles" pull`. The folder must keep the name `workflow-principles`.
 
 > [!NOTE]
-> The skill's own texts are in Italian. The `/workflow-principles` command works whatever language you write in; the English phrases below have not been tested.
+> The skill's instructions are in English; Claude answers in the language you write in. The phrases below have not been tested in a real session.
 
 ## How to use it
 
