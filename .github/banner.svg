@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img">
-<title>workflow-principles: Dodici regole per lavorare bene con Claude Code.</title>
+<title>workflow-principles: Twelve rules for working well with Claude Code.</title>
 <rect width="1280" height="340" rx="18" fill="#14171f"/>
 <rect x="800" y="40" width="432" height="260" rx="14" fill="#1c212c" stroke="#323a4a" stroke-width="2" />
-<text x="64" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#ab9bf5" text-anchor="start">Skill per Claude Code</text>
+<text x="64" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#ab9bf5" text-anchor="start">A skill for Claude Code</text>
 <text x="62" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="700" fill="#f2f0ea" text-anchor="start">workflow-principles</text>
-<text x="64" y="222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">Dodici regole per lavorare</text>
-<text x="64" y="258" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">bene con Claude Code.</text>
+<text x="64" y="222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">Twelve rules for working</text>
+<text x="64" y="258" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">well with Claude Code.</text>
 <rect x="829" y="68" width="84" height="58" rx="8" fill="#ab9bf5" stroke="#ab9bf5" stroke-width="2" />
 <text x="871" y="105" font-family="Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#14171f" text-anchor="middle">P1</text>
 <rect x="925" y="68" width="84" height="58" rx="8" fill="#ab9bf5" stroke="#ab9bf5" stroke-width="2" />

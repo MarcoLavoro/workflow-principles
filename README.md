@@ -1,94 +1,97 @@
-<p align="center"><img src=".github/banner.svg" alt="workflow-principles: Dodici regole per impostare il lavoro" width="100%"></p>
+<p align="center"><img src=".github/banner.svg" alt="workflow-principles: Twelve rules for setting up your work" width="100%"></p>
+
+<p align="right"><b>English</b> · <a href="README.it.md">Italiano</a></p>
 
 # workflow-principles
 
-**Dodici regole per impostare il lavoro con Claude Code.** Cosa controllare prima di un test, quali regole scrivere nel `CLAUDE.md`, cosa conviene automatizzare. Ogni regola nasce da un costo osservato.
+**Twelve rules for setting up your work with Claude Code.** What to check before a test, which rules to put in `CLAUDE.md`, what is worth automating. Each rule comes from a cost that was actually observed.
 
-> **In English:** twelve portable working principles for Claude Code projects: preflight before tests, observe before changing, budget what is read every session, and turn rules that must hold into hooks. The skill is written in Italian.
+## The basic idea
 
-## L'idea di fondo
+> A rule written in prose is **a request, not a guarantee**.
 
-> Una regola scritta in prosa è **una richiesta, non una garanzia**.
-
-Nel progetto da cui nasce questa skill, la stessa regola, scritta in due posti, è stata violata 84 volte. Quello che deve valere sempre va affidato a qualcosa che scatta da solo:
+In the project this skill comes from, the same rule, written in two places, was broken 84 times. What must always hold should be handed to something that triggers by itself:
 
 ```mermaid
 flowchart LR
-    A["Riga nel CLAUDE.md<br/>va ricordata"] --> B["Skill<br/>va invocata"] --> C["Hook o mod<br/>scatta da solo"]
+    A["Line in CLAUDE.md<br/>must be remembered"] --> B["Skill<br/>must be invoked"] --> C["Hook or mod<br/>triggers by itself"]
 ```
 
-*Da sinistra a destra: dal meno al più affidabile.*
+*Left to right: from least to most reliable.*
 
-## I dodici principi
+## The twelve principles
 
-| | Principio | In breve |
+| | Principle | In short |
 |:---:|---|---|
-| **P1** | Controllo prima di ogni test | Istanza giusta, build finita, file atteso: un ambiente sbagliato non è un difetto del codice |
-| **P2** | Osservare prima di modificare | Se il difetto si vede solo in esecuzione, prima una fotografia dello stato |
-| **P3** | Una fonte autorevole per i log | «Vuoto» non vuol dire «nessun errore» |
-| **P4** | Una forma sola per gli strumenti fragili | Un modello con dentro i rimedi già scoperti |
-| **P5** | Prima i documenti, poi le persone | Si cerca nelle specifiche prima di scrivere una richiesta |
-| **P6** | Un tetto a ciò che si legge sempre | Lo stato si divide in «adesso» e «riferimento» |
-| **P7** | La storia si aggiunge, non si rilegge | Ci si cerca dentro |
-| **P8** | Costo fisso d'avvio | Dimensione × numero di sessioni |
-| **P9** | Lettura mirata, una volta sola | Intervalli, non file interi |
-| **P10** | Pulizia preventiva | Soglie controllate all'avvio, non alla fine |
-| **P11** | Correggere nello stesso giro | Capito un tipo di difetto, si sistemano tutti i casi |
-| **P12** | Igiene della memoria | Un file, un fatto, con il suo perché |
+| **P1** | Check before every test | Right instance, build finished, expected file: a wrong environment is not a bug in the code |
+| **P2** | Observe before changing | If the defect only shows at run time, capture the state first |
+| **P3** | One authoritative source for logs | "Empty" doesn't mean "no errors" |
+| **P4** | One way to call fragile tools | A template with the known workarounds built in |
+| **P5** | Documents first, people second | Search the specs before writing a request |
+| **P6** | A cap on what is always read | Status is split into "now" and "reference" |
+| **P7** | History is appended, not re-read | You search in it |
+| **P8** | Fixed startup cost | Size × number of sessions |
+| **P9** | Targeted reading, once | Ranges, not whole files |
+| **P10** | Preventive cleanup | Thresholds checked at the start, not at the end |
+| **P11** | Fix it in the same pass | Once a kind of defect is understood, fix every case |
+| **P12** | Memory hygiene | One file, one fact, with its reason |
 
-**Se ne adotti solo due, scegli P1 e P2.** Colpiscono i casi in cui si lavora convinti di una cosa falsa: ambiente diverso da quello che si crede, causa diversa da quella che si ipotizza.
+**If you adopt only two, pick P1 and P2.** They target the cases where you work while convinced of something false: a different environment from the one you think, a different cause from the one you guess.
 
-## Installazione
+## Installation
 
-I comandi sono gli stessi su Windows (PowerShell), macOS e Linux:
+The commands are the same on Windows (PowerShell), macOS and Linux:
 
 ```bash
 git clone https://github.com/MarcoLavoro/workflow-principles "$HOME/.claude/skills/workflow-principles"
 ```
 
-Poi apri una sessione nuova di Claude Code. Per averla in un solo progetto, usa `.claude/skills/` dentro il progetto al posto di `$HOME/.claude/skills/`.
+Then open a new Claude Code session. To have it in one project only, use `.claude/skills/` inside the project instead of `$HOME/.claude/skills/`.
 
-Per aggiornarla: `git -C "$HOME/.claude/skills/workflow-principles" pull`. Il nome della cartella deve restare `workflow-principles`.
+To update it: `git -C "$HOME/.claude/skills/workflow-principles" pull`. The folder must keep the name `workflow-principles`.
 
-## Come si usa
+> [!NOTE]
+> The skill's own texts are in Italian. The `/workflow-principles` command works whatever language you write in; the English phrases below have not been tested.
 
-Scrivi `/workflow-principles` all'inizio di un progetto, o quando si ripetono gli stessi errori:
+## How to use it
 
-- «come imposto questo progetto?»
-- «quali regole metto nel CLAUDE.md?»
-- «che hook mi servono?»
-- «abbiamo riscoperto lo stesso workaround»
+Type `/workflow-principles` at the start of a project, or when the same mistakes keep coming back:
 
-Per partire subito da P1, copia [`assets/preflight-skeleton.sh`](assets/preflight-skeleton.sh) nel progetto e riempi le tre verifiche. All'inizio avvisa soltanto; quando non dà più falsi allarmi puoi farlo bloccare.
+- "how should I set up this project?"
+- "which rules go in CLAUDE.md?"
+- "which hooks do I need?"
+- "we rediscovered the same workaround"
 
-## Cosa c'è dentro
+To start with P1 right away, copy [`assets/preflight-skeleton.sh`](assets/preflight-skeleton.sh) into the project and fill in the three checks. At first it only warns; once it stops giving false alarms you can make it block.
 
-| File | A cosa serve |
+## What's inside
+
+| File | What it's for |
 |---|---|
-| [`SKILL.md`](SKILL.md) | I dodici principi in breve e quali pezzi già pronti li applicano |
-| [`references/principles.md`](references/principles.md) | Motivo, numeri ed esempi di ogni principio |
-| [`references/harness.md`](references/harness.md) | Hook, mod e script: limiti e come agganciarli |
-| [`assets/preflight-skeleton.sh`](assets/preflight-skeleton.sh) | Lo scheletro del controllo prima dei test |
+| [`SKILL.md`](SKILL.md) | The twelve principles in short, and which ready-made pieces apply them |
+| [`references/principles.md`](references/principles.md) | Reason, numbers and examples for each principle |
+| [`references/harness.md`](references/harness.md) | Hooks, mods and scripts: their limits and how to attach them |
+| [`assets/preflight-skeleton.sh`](assets/preflight-skeleton.sh) | The skeleton of the pre-test check |
 
-## Requisiti e limiti
+## Requirements and limits
 
-- Nessuna dipendenza. Lo scheletro richiede bash e va riempito: così com'è non controlla nulla.
-- I numeri citati vengono da **un solo progetto** dell'autore, 94 sessioni. Sono esempi, non medie. Per misurare il tuo c'è [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit).
-- Alcuni pezzi citati stanno in altre skill o mod: servono solo se vuoi quei pezzi.
+- No dependencies. The skeleton needs bash and has to be filled in: as it stands it checks nothing.
+- The numbers come from **a single project** of the author's, 94 sessions. They are examples, not averages. To measure yours there is [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit).
+- Some of the pieces it mentions live in other skills or mods: you only need them if you want those pieces.
 
-## Le altre skill
+## The other skills
 
-| Skill | Cosa fa |
+| Skill | What it does |
 |---|---|
-| [`cleanup-discipline`](https://github.com/MarcoLavoro/cleanup-discipline) | Pulizia di fine lavoro e controllo dei segreti nei commit |
-| [`precision`](https://github.com/MarcoLavoro/precision) | Una fonte per ogni dato, niente «funziona» senza averlo eseguito |
-| [`project-mapper`](https://github.com/MarcoLavoro/project-mapper) | Usa e aggiorna la mappa di un progetto |
-| [`project-mapper-setup`](https://github.com/MarcoLavoro/project-mapper-setup) | Crea la mappa di un progetto |
-| [`unity-project-mapper`](https://github.com/MarcoLavoro/unity-project-mapper) | Usa e aggiorna la mappa di un progetto Unity |
-| [`unity-project-mapper-setup`](https://github.com/MarcoLavoro/unity-project-mapper-setup) | Crea la mappa di un progetto Unity |
-| [`doc-distiller`](https://github.com/MarcoLavoro/doc-distiller) | Da PDF, Word, Excel e immagini a specifiche con le fonti |
-| [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit) | Misura dove finiscono i token nelle sessioni |
+| [`cleanup-discipline`](https://github.com/MarcoLavoro/cleanup-discipline) | End-of-task cleanup and a secret check on commits |
+| [`precision`](https://github.com/MarcoLavoro/precision) | A source for every fact, no "it works" without running it |
+| [`project-mapper`](https://github.com/MarcoLavoro/project-mapper) | Uses and updates the map of a project |
+| [`project-mapper-setup`](https://github.com/MarcoLavoro/project-mapper-setup) | Creates the map of a project |
+| [`unity-project-mapper`](https://github.com/MarcoLavoro/unity-project-mapper) | Uses and updates the map of a Unity project |
+| [`unity-project-mapper-setup`](https://github.com/MarcoLavoro/unity-project-mapper-setup) | Creates the map of a Unity project |
+| [`doc-distiller`](https://github.com/MarcoLavoro/doc-distiller) | From PDF, Word, Excel and images to specs with their sources |
+| [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit) | Measures where the tokens go in your sessions |
 
-## Licenza
+## License
 
-Copyright (c) 2026 MarcoLavoro. [PolyForm Strict 1.0.0](LICENSE.md): puoi usare la skill per scopi non commerciali. Non puoi ridistribuirla, modificarla né crearne opere derivate.
+Copyright (c) 2026 MarcoLavoro. [PolyForm Strict 1.0.0](LICENSE.md): you may use the skill for noncommercial purposes. You may not redistribute it, modify it or create derivative works.
